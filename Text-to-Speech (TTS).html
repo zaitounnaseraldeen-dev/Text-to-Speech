@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text to Speech Converter</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#0f172a; color:#fff; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+  .container { background:#071028; padding:30px; border-radius:12px; text-align:center; width:90%; max-width:500px; }
+  textarea { width:100%; height:150px; padding:10px; border-radius:8px; border:none; resize:none; margin-bottom:15px; background:#1e293b; color:#fff; font-size:16px; }
+  select, button { padding:10px 15px; border:none; border-radius:8px; margin:5px; background:#1e293b; color:#fff; cursor:pointer; font-size:16px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Text to Speech</h2>
+  <textarea id="textInput" placeholder="Type your text here..."></textarea>
+  <div>
+    <button id="speakBtn">Play</button>
+    <button id="downloadBtn">Download</button>
+  </div>
+</div>
+<script>
+const textInput = document.getElementById('textInput');
+const speakBtn = document.getElementById('speakBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+
+speakBtn.addEventListener('click', ()=>{
+    const text = textInput.value.trim();
+    if(!text) return;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    speechSynthesis.speak(utterance);
+});
+
+downloadBtn.addEventListener('click', async ()=>{
+    const text = textInput.value.trim();
+    if(!text) return;
+
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&q=${encodeURIComponent(text)}&tl=en`;
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'speech.mp3';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+});
+</script>
+</body>
+</html>
